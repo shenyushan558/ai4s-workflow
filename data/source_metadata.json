@@ -1,0 +1,78 @@
+{
+  "retrieved_on": "2026-12-17",
+  "target_paper": {
+    "title": "Effects of rice straw biochar application rates on soil aggregate biogeochemistry and linkages to microbial community structure and enzyme activities",
+    "authors": [
+      "Jiajun Wu",
+      "Zichuan Li",
+      "Yong Li",
+      "Jiawen Liu",
+      "Cheng Liu",
+      "Yanjun Chai",
+      "Chao Ai",
+      "Qaiser Hussain",
+      "Marios Drosos",
+      "Shengdao Shan"
+    ],
+    "journal": "Soil and Tillage Research",
+    "year": 2025,
+    "volume": 252,
+    "article_number": "106589",
+    "doi": "10.1016/j.still.2025.106589",
+    "url": "https://doi.org/10.1016/j.still.2025.106589",
+    "abstract_source": "https://caas.agriir.cn/coat/resources/detail/2/a6ad0198-6356-4cfc-8e37-f3321a16000b.html"
+  },
+  "public_dataset": {
+    "title": "Effects of Rice Straw Biochar Application Rates on Soil Aggregate Biogeochemistry and Linkages to Microbial Community Structure and Enzyme Activities",
+    "repository": "Mendeley Data",
+    "version": "1",
+    "doi": "10.17632/45w4xn6x22.1",
+    "url": "https://data.mendeley.com/datasets/45w4xn6x22/1",
+    "published": "2024-11-26",
+    "license": "CC BY 4.0",
+    "files": [
+      {
+        "saved_as": "00_raw/bacteria_otu_table.xls",
+        "original_name": "Table_otu.filter.txt.OTUtable(bacteria).xls",
+        "size_bytes": 5917045,
+        "sha256": "e003033acc310d6961b2f908503e82f331a5113aa56f5d89a136f9b677408172",
+        "download_url": "https://data.mendeley.com/public-files/datasets/45w4xn6x22/files/e061fb43-8b79-4bbe-87ab-d60ab0d61f04/file_downloaded"
+      },
+      {
+        "saved_as": "00_raw/fungus_otu_table.xls",
+        "original_name": "Table_otu.filter.txt.OTUtable(fungus).xls",
+        "size_bytes": 580717,
+        "sha256": "b808a577eed5e126a05b0e0998ecc1f75078c278d78835a579a480d7019eedcc",
+        "download_url": "https://data.mendeley.com/public-files/datasets/45w4xn6x22/files/fb6eaec6-69b4-4238-b3e5-cb5013491e02/file_downloaded"
+      }
+    ]
+  },
+  "companion_metadata_source": {
+    "title": "Application of rice straw biochar increases soil aggregate stability and carbon and nitrogen distribution in paddy soil",
+    "journal": "Journal of Plant Nutrition and Fertilizers",
+    "year": 2024,
+    "volume": 30,
+    "issue": 3,
+    "pages": "457-468",
+    "doi": "10.11674/zwyf.2023432",
+    "url": "https://www.plantnutrifert.org/en/article/doi/10.11674/zwyf.2023432?viewType=HTML",
+    "use_in_reproduction": "Used only to confirm the shared long-term experiment location, treatment definitions, biochar rates, crop, and aggregate size classes; all microbial analyses use the 2025 paper's Mendeley OTU tables."
+  },
+  "public_dataset_scope": {
+    "available": [
+      "bacterial/archaeal 16S OTU table with taxonomy",
+      "fungal ITS OTU table with taxonomy",
+      "5 treatments x 3 replicates x 4 aggregate size fractions"
+    ],
+    "not_available_in_public_files": [
+      "bulk soil microbial samples",
+      "return depth treatment",
+      "soil organic carbon or carbon fractions",
+      "enzyme activity measurements",
+      "soil nutrient measurements",
+      "crop yield",
+      "greenhouse gas fluxes",
+      "sequencing primer region/platform and sampling year"
+    ]
+  }
+}

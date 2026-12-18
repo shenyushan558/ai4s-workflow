@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI4S Workflow · 生物炭—团聚体—微生物机制链计算复现</title>
+<meta name="description" content="《人工智能应用》课程作业：自建 SKILL 工作流，复现 Wu et al. (2025) 稻秆生物炭微生物群落研究的核心图表与统计结论。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="logo">AI</span>
+      <div>AI4S Workflow<small>科研复现 · 自建 SKILL 工作流</small></div>
+    </div>
+    <nav class="toc">
+      <a href="#overview">作业概览</a>
+      <a href="#skill">自建 SKILL</a>
+      <a href="#process">执行过程</a>
+      <a href="#viz">可视化</a>
+      <a href="#findings">主要结论</a>
+      <a href="#matrix">结论矩阵</a>
+      <a href="#files">仓库文件</a>
+    </nav>
+    <a class="gh-btn" href="https://github.com/shenyushan558/ai4s-workflow" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">《人工智能应用》课程作业 · AI for Science</span>
+    <h1>稻秆生物炭用量、团聚体粒级<br>与微生物群落的<span>计算复现</span></h1>
+    <p class="lead">
+      以公开论文与公开数据为对象，自建 <code style="background:rgba(255,255,255,.14);color:#fff">straw-amendment-mechanism-path</code>
+      SKILL 工作流，驱动完成从数据溯源、审计、统计检验到可视化与证据约束结论的全流程；
+      并保留 SKILL 定义、分析代码、示例数据与工作流调用记录。
+    </p>
+    <div class="hero-meta">
+      <div><b>Wu et al. 2025</b>Soil &amp; Tillage Research 252:106589</div>
+      <div><b>Mendeley Data V1</b>DOI 10.17632/45w4xn6x22.1 · CC BY 4.0</div>
+      <div><b>120 样本</b>细菌 60 + 真菌 60</div>
+      <div><b>6 幅主图</b>交互重绘 + PDF/PNG</div>
+    </div>
+    <div class="hero-links">
+      <a class="btn-primary" href="#viz">查看交互可视化 ↓</a>
+      <a class="btn-ghost" href="https://github.com/shenyushan558/ai4s-workflow" target="_blank" rel="noopener">浏览 / 下载源码 ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 作业概览 ============ -->
+<section id="overview">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Requirement Mapping</div>
+      <h2>作业四项要求 · 完成情况</h2>
+      <p>本仓库逐条对应作业要求：真实科研需求、自建 SKILL、调用 SKILL 完成分析、发布到 GitHub Pages。</p>
+    </div>
+    <div class="grid g4">
+      <div class="card req-card">
+        <span class="num">1</span><div class="ic">🔬</div>
+        <h3>确定真实科研需求</h3>
+        <p>复现已发表论文的核心图表与统计结论：Wu et al. (2025) 关于稻秆生物炭用量对土壤团聚体微生物群落的影响。</p>
+        <span class="badge-ok">✓ 文献复现</span>
+      </div>
+      <div class="card req-card">
+        <span class="num">2</span><div class="ic">🧩</div>
+        <h3>自建 SKILL</h3>
+        <p>在仓库 <code>skills/straw-amendment-mechanism-path/SKILL.md</code> 定义任务目标、输入规范、分析绘图步骤、质检标准与输出格式。</p>
+        <span class="badge-ok">✓ 工作流已定义</span>
+      </div>
+      <div class="card req-card">
+        <span class="num">3</span><div class="ic">⚙️</div>
+        <h3>调用 SKILL 完成分析</h3>
+        <p>保留 SKILL 定义、6 个分析脚本、示例数据、结果表与调用记录；全流程可一键重跑。</p>
+        <span class="badge-ok">✓ 分析已执行</span>
+      </div>
+      <div class="card req-card">
+        <span class="num">4</span><div class="ic">🌐</div>
+        <h3>发布到 GitHub Pages</h3>
+        <p>分析报告与可视化结果整理为交互网页，教师同学可在线浏览与交互查看。</p>
+        <span class="badge-ok">✓ 在线可访问</span>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-top:18px">
+      <div class="card stat"><div class="v">2</div><div class="k">原始 OTU 表（细菌/真菌）</div></div>
+      <div class="card stat"><div class="v">60 + 60</div><div class="k">细菌 / 真菌样本</div></div>
+      <div class="card stat"><div class="v">1,999</div><div class="k">PERMANOVA 置换次数</div></div>
+      <div class="card stat"><div class="v">10</div><div class="k">逐条判定假设</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 自建 SKILL ============ -->
+<section id="skill" style="background:#eef2f8">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Custom Skill</div>
+      <h2>自建 SKILL：straw-amendment-mechanism-path</h2>
+      <p>面向「有机改良 → 团聚体 → 微生物 → 产量/GHG」机制链的证据约束分析工作流。数据缺失时按契约自动收缩为可检验子工作流，不做推测填充。</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>🎯 任务目标</h3>
+        <p>在严格溯源与数据契约约束下建立可检验假设集；完成从原始表格到统计结果、图件、中文报告的端到端可重跑流程；对每个假设给出四级证据判定，明确区分可检验与不可检验部分。</p>
+        <h3 style="margin-top:16px">📥 输入数据规范</h3>
+        <p>溯源元数据（论文/数据 DOI、许可、SHA256）；处理与粒级编码字典；tidy CSV 设计列与响应列；单位约定（%、cm、kg·ha⁻¹）；微生物特征表规范；列名映射 JSON。详见 <code>01_metadata/data-contract.md</code>。</p>
+      </div>
+      <div class="card">
+        <h3>✅ 质量检查标准</h3>
+        <p>文件哈希一致；样本 ID 唯一且设计平衡；数值无解析错误、单位一致；离群点只标记不删除；固定稀疏化深度与随机种子；多重比较校正；PERMANOVA 含置换数与离散度诊断；每条结论可追溯到结果数值；缺失变量一律 <code>not_tested</code>。</p>
+        <h3 style="margin-top:16px">📤 输出格式</h3>
+        <p>固定目录结构（00_raw → reports）；结论矩阵固定 16 字段 schema；四级判定 <code>supported / partially_supported / inconclusive / not_tested</code>；6 幅主图（PNG/PDF + 交互网页）。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 14px">七步工作流</h3>
+    <div class="steps">
+      <div class="step"><h4>数据溯源与契约</h4><p>核对 DOI、许可、文件哈希；解析 5 处理 × 3 重复 × 4 粒级设计；产出 <code>source_metadata.json</code>、<code>data-contract.md</code>、<code>analysis-plan.md</code>。</p></div>
+      <div class="step"><h4>预处理与审计</h4><p>分类过滤（Bacteria 32,322 OTU / Fungi 3,268 OTU）；按最小深度精确超几何稀疏化（54,315 / 47,368 reads）；计算 Alpha 多样性与门水平丰度；<code>audit_dataset.py</code> 审计离群点（只标记不删除）。</p></div>
+      <div class="step"><h4>探索性数据分析</h4><p>测序深度覆盖、样本覆盖、处理/粒级平衡、Alpha 分布与高影响样本检查，生成数据覆盖图。</p></div>
+      <div class="step"><h4>处理效应检验</h4><p>宏团聚体内合并生物炭 vs NPK 的 Welch 检验（含 95% CI、Cohen's d）、单用量 Holm 校正、五处理 ANOVA、Spearman 趋势、CLR 组成敏感性。</p></div>
+      <div class="step"><h4>群落结构与诊断</h4><p>Bray-Curtis 与 Jaccard PERMANOVA（1,999 置换）、各粒级内检验、离散度置换检验（999 置换）、PCoA；含细菌+古菌与排除离群样本敏感性。</p></div>
+      <div class="step"><h4>机制路径建模（按数据收缩）</h4><p>变量完整时用 piecewiseSEM 拟合「还田深度/有机改良 → 碳组分与团聚体 → 微生物 → 产量/GHG」；本案例缺碳组分/酶活/养分/产量/GHG，收缩为可检验子路径，其余标 <code>not_tested</code>。</p></div>
+      <div class="step"><h4>可视化与证据约束结论</h4><p>生成 6 幅主图与中文报告；每条结论按四级判定并附 estimate、CI、p、校正 p、稳健性与局限，汇总为结论矩阵。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 执行过程 ============ -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Execution</div>
+      <h2>调用 SKILL 完成分析</h2>
+      <p>使用 SKILL 自带脚手架建立目录，依次运行各脚本；<code>run_all.py</code> 可一键重跑全流程。全部数值由脚本从公开 OTU 数据计算得到，未从论文正文拷贝。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:230px">脚本 / 记录</th><th>作用</th><th>关键产出</th></tr></thead>
+        <tbody>
+          <tr><td><code>audit_dataset.py</code></td><td>SKILL 自带数据审计脚本：样本 ID、设计平衡、缺失值、数值范围、离群点</td><td>细菌/真菌均 0 错误、1 异常警告；标记 10/5 条离群，未删样本</td></tr>
+          <tr><td><code>01_prepare_microbiome_tables.py</code></td><td>解析 60 样本，分类过滤、超几何稀疏化、Alpha 多样性、门水平丰度、群落矩阵</td><td>细菌 32,322 / 真菌 3,268 OTU；稀疏化 54,315 / 47,368 reads</td></tr>
+          <tr><td><code>02_run_statistics.py</code></td><td>Welch、ANOVA、Holm/BH 校正、Spearman、双向/单向 PERMANOVA、离散度、PCoA 及敏感性</td><td><code>03_results/</code> 全部结果 CSV</td></tr>
+          <tr><td><code>03_make_figures.py</code></td><td>生成 6 幅 PNG/PDF 主图与图注</td><td><code>04_figures/fig1–fig6</code></td></tr>
+          <tr><td><code>04_build_report.py</code></td><td>从结果表自动组装中文报告与结论矩阵</td><td><code>reports/*.md</code>、<code>conclusion_matrix.csv</code></td></tr>
+          <tr><td><code>run_all.py</code></td><td>一键串行重跑全流程（工作流调用记录入口）</td><td>复算全部结果表与图件</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>复现数据说明与边界</h3>
+      <p>公开数据仅含细菌和真菌 OTU 表，不含全土样品、还田深度、土壤碳组分、酶活、土壤养分、产量和温室气体原始数据。因此这是<strong>公开数据可检验部分的计算复现</strong>，不是论文全部图表的完整复现；酶活、Mantel、SEM、网络及产量/GHG 路径均如实标记为 <code>not_tested</code>，未用推测结果填补。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 可视化 ============ -->
+<section id="viz" style="background:#eef2f8">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Interactive Visualizations</div>
+      <h2>可视化结果（交互重绘）</h2>
+      <p>下列图表由复现结果 CSV 驱动、在浏览器中交互重绘；可切换类群、粒级、指标查看。静态出版级 PNG/PDF 见仓库 <code>04_figures/</code>。</p>
+    </div>
+
+    <!-- 图1 PCoA -->
+    <div class="chart-card">
+      <div class="ch-head">
+        <div><h3>图 3 · 群落结构 PCoA</h3><p class="ch-sub">Bray-Curtis 距离的样本排序；颜色为处理，坐标标签为样本 ID。数值由 <code>pcoa_coordinates.csv</code> 绘制。</p></div>
+        <div class="controls">
+          <div class="seg" id="pcoa-domain"><button data-v="bacteria" class="active">细菌</button><button data-v="fungi">真菌</button></div>
+          <select class="sel" id="pcoa-frac">
+            <option value="all">全部粒级</option>
+            <option value=">2 mm">&gt;2 mm</option>
+            <option value="0.25-2 mm">0.25–2 mm</option>
+            <option value="0.053-0.25 mm">0.053–0.25 mm</option>
+            <option value="<0.053 mm">&lt;0.053 mm</option>
+          </select>
+        </div>
+      </div>
+      <div id="chart-pcoa" class="chart tall"></div>
+    </div>
+
+    <!-- 图2 森林图 -->
+    <div class="chart-card">
+      <div class="ch-head">
+        <div><h3>图 2 · 宏团聚体 Alpha 多样性：生物炭合并 vs NPK</h3><p class="ch-sub">点为差值，横线为 95% CI；红色表示 Welch p&lt;0.05。数值来自 <code>alpha_macro_pooled_contrasts.csv</code>。</p></div>
+      </div>
+      <div id="chart-forest" class="chart tall"></div>
+    </div>
+
+    <div class="grid g2">
+      <!-- 图3 Alpha 柱状 -->
+      <div class="chart-card">
+        <div class="ch-head">
+          <div><h3>图 2b · 各处理 Alpha 多样性</h3><p class="ch-sub">两大宏团聚体粒级下五处理均值。</p></div>
+          <div class="controls">
+            <select class="sel" id="alpha-domain"><option value="bacteria">细菌</option><option value="fungi">真菌</option></select>
+            <select class="sel" id="alpha-metric"><option value="observed_otus">Observed OTUs</option><option value="shannon">Shannon</option></select>
+          </div>
+        </div>
+        <div id="chart-alpha" class="chart"></div>
+      </div>
+      <!-- 图4 门丰度 -->
+      <div class="chart-card">
+        <div class="ch-head">
+          <div><h3>图 4 · 重点门相对丰度</h3><p class="ch-sub">处理间小区均值（%）；虚线为 NPK 水平。来自 <code>focus_phylum_summary.csv</code>。</p></div>
+          <div class="controls">
+            <div class="seg" id="phylum-domain"><button data-v="bacteria" class="active">细菌</button><button data-v="fungi">真菌</button></div>
+          </div>
+        </div>
+        <div class="controls" id="phylum-name" style="margin-bottom:6px"></div>
+        <div id="chart-phylum" class="chart"></div>
+      </div>
+    </div>
+
+    <!-- 图5 PERMANOVA + 离散度 -->
+    <div class="grid g2">
+      <div class="chart-card">
+        <div class="ch-head"><div><h3>图 5a · PERMANOVA 解释度 R²</h3><p class="ch-sub">处理、粒级及交互的群落变异解释度。</p></div></div>
+        <div id="chart-permanova" class="chart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="ch-head"><div><h3>图 5b · 群落离散度诊断</h3><p class="ch-sub">各粒级处理间离散度置换检验 p 值；低于虚线（0.05）表示离散度不均，需谨慎解释 PERMANOVA。</p></div></div>
+        <div id="chart-dispersion" class="chart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 主要结论 ============ -->
+<section id="findings">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Key Findings</div>
+      <h2>主要结论与证据边界</h2>
+      <p>每条结论按四级证据强度判定，并附关键统计量；完整逐条判定见下方结论矩阵。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card finding partially_supported">
+        <h3>① 细菌大团聚体丰富度部分复现 <span class="pill partially_supported mini">部分支持</span></h3>
+        <p>&gt;2 mm 大团聚体中，合并生物炭较 NPK 显著提高细菌 OTU 丰富度：均值 4390.6 vs 3993.0，差值 <b>+397.6</b>（95% CI 84.0–711.1），Welch <b>p=0.0188</b>，Cohen's d=1.09。但 Shannon 仅边缘升高（p=0.081），0.25–2 mm 无差异（p=0.9697），单用量 Holm 校正后均不显著（最小 p=0.0993）；排除 NPK.1.2 后仍显著（p=0.017）。</p>
+      </div>
+      <div class="card finding inconclusive">
+        <h3>② 真菌多样性提高未能确认 <span class="pill inconclusive mini">不确定</span></h3>
+        <p>&gt;2 mm 粒级 Shannon 均值 NPK 2.986 vs 生物炭 3.499，差值 +0.512（95% CI −1.407–2.431），<b>p=0.4050</b>；Observed OTUs p=0.0934；0.25–2 mm 无差异（p=0.6493）。排除 NPK.1.2 后差异基本消失（p=0.8626），方向虽正但受高影响点驱动。</p>
+      </div>
+      <div class="card finding supported">
+        <h3>③ 群落组成受处理与粒级共同影响 <span class="pill supported mini">已支持</span></h3>
+        <p>双向 Bray-Curtis PERMANOVA：细菌处理 R²=0.085 (p=0.0095)、粒级 R²=0.203 (p=0.0005)；真菌处理 R²=0.122 (p=0.0005)、粒级 R²=0.168 (p=0.0005)；交互均不显著。Jaccard 与 Bacteria+Archaea 敏感性方向一致。但多个粒级离散度显著不同（如细菌 &gt;2 mm p=0.007），差异可能同时来自质心与离散度变化。</p>
+      </div>
+      <div class="card finding partially_supported">
+        <h3>④ 门水平仅 Ascomycota 部分支持 <span class="pill partially_supported mini">部分支持</span></h3>
+        <p>Ascomycota：五处理 ANOVA p=0.0014、探索性 BH q=0.0081；B45 均值 61.53% vs NPK 52.23%（+9.30 百分点，名义 p=0.0317，Holm p=0.0952），CLR 不显著 → 部分支持。Proteobacteria（p=0.5012）、Chloroflexi（负趋势 ρ=−0.54, p=0.0701）、Basidiomycota（B45 最低 5.57%，Holm p=0.1877）均不确定。</p>
+      </div>
+    </div>
+    <div class="card finding not_tested" style="margin-top:18px">
+      <h3>⑤ 不可检验内容如实保留为 not_tested <span class="pill not_tested mini">未检验</span></h3>
+      <p>酶活变化（碳/磷循环酶升高、NAG 降低）、Mantel 分析、SEM 养分积累路径、45 t·ha⁻¹ 微生物网络，以及还田深度、碳组分、产量和 GHG 机制链，均因公开 OTU 数据缺少相应变量而无法复现，未用推测结果填补。</p>
+    </div>
+    <div class="card" style="margin-top:18px;background:#f8fafc">
+      <h3>总体判断</h3>
+      <p>结果表明：生物炭处理与团聚体粒级是微生物群落结构的重要影响因素，并部分支持细菌 &gt;2 mm 团聚体丰富度及 B45 下 Ascomycota 升高；但不足以确认真菌多样性提高、四个重点门的普遍变化及网络/SEM/酶活结论。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 结论矩阵 ============ -->
+<section id="matrix" style="background:#eef2f8">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Conclusion Matrix</div>
+      <h2>逐假设结论矩阵</h2>
+      <p>由 <code>04_build_report.py</code> 从结果表自动生成，字段与 SKILL 输出契约一致。</p>
+      <div class="legend">
+        <span><i class="v-supported"></i>已支持 supported</span>
+        <span><i class="v-partially_supported"></i>部分支持 partially_supported</span>
+        <span><i class="v-inconclusive"></i>不确定 inconclusive</span>
+        <span><i class="v-not_tested"></i>未检验 not_tested</span>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:56px">ID</th><th style="width:200px">假设</th><th style="width:110px">判定</th><th>基于证据的结论与局限</th></tr></thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 仓库文件 ============ -->
+<section id="files">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Repository</div>
+      <h2>仓库文件与溯源</h2>
+      <p>教师同学可从 GitHub 仓库浏览、下载全部源码、数据与工作流定义。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>目录结构</h3>
+        <div class="tree">
+<b>ai4s-workflow/</b>
+├─ index.html            <i>本交互报告页</i>
+├─ README.md             <i>项目与运行说明</i>
+├─ .nojekyll
+├─ <b>skills/</b>
+│  └─ straw-amendment-mechanism-path/
+│     └─ SKILL.md        <i>自建 SKILL 定义</i>
+├─ <b>scripts/</b>          <i>6 个分析脚本</i>
+├─ <b>data/</b>
+│  ├─ data.js            <i>图表数据（结果表生成）</i>
+│  └─ *.csv              <i>示例/结果数据</i>
+├─ <b>reports/</b>
+│  ├─ reproduction_report.md
+│  └─ conclusion_matrix.csv
+└─ <b>assets/</b>           <i>style.css / app.js</i>
+        </div>
+      </div>
+      <div class="card">
+        <h3>文献与数据来源</h3>
+        <p><b>论文</b>：Wu et al. (2025). Effects of rice straw biochar application rates on soil aggregate biogeochemistry and linkages to microbial community structure and enzyme activities. <i>Soil and Tillage Research</i>, 252, 106589.<br>DOI: <a href="https://doi.org/10.1016/j.still.2025.106589" target="_blank" rel="noopener">10.1016/j.still.2025.106589</a></p>
+        <p><b>公开数据</b>：Mendeley Data V1，细菌/真菌 OTU 表，CC BY 4.0。<br>DOI: <a href="https://doi.org/10.17632/45w4xn6x22.1" target="_blank" rel="noopener">10.17632/45w4xn6x22.1</a></p>
+        <p><b>辅助元数据</b>：Wu et al. (2024)，用于核对地点、用量、作物与团聚体粒级定义。<br>DOI: <a href="https://doi.org/10.11674/zwyf.2023432" target="_blank" rel="noopener">10.11674/zwyf.2023432</a></p>
+        <p>两个原始 OTU 文件 SHA256 与 Mendeley 元数据完全一致；随机种子固定为 20261217。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <div class="ttl">AI4S Workflow · 计算复现作业</div>
+      <small>自建 SKILL 驱动的科研数据分析与可视化工作流 · 《人工智能应用》课程</small>
+    </div>
+    <div>
+      <div><a href="https://github.com/shenyushan558/ai4s-workflow" target="_blank" rel="noopener">GitHub 仓库 ↗</a> · <a href="#overview">返回顶部</a></div>
+      <small>数据许可 CC BY 4.0 · 报告与代码用于课程作业展示</small>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+column_name,definition,role,unit,allowed_values_or_range,missing_codes,instrument_or_protocol,source_file
+sample_id,Original sample column name in the authors' OTU tables,id,NA,60 unique names,blank,bacteria_otu_table.xls; fungus_otu_table.xls,raw
+site,Experimental site,design,NA,Quzhou Zhejiang China,blank,Companion paper Wu et al. 2024 (DOI 10.11674/zwyf.2023432),companion_metadata_source
+year,Dataset release year placeholder; not the field sampling year,design,NA,2024,blank,Mendeley Data version 1 published 2024-11-26,source_metadata.json
+season,Sampling season,design,NA,not_reported,blank,Not stated in public 2025 OTU files,not_reported
+crop,Crop system,design,NA,rice,blank,Companion paper Wu et al. 2024,companion_metadata_source
+block,Replicate identifier parsed from sample name,design,NA,1;2;3,blank,Sample-name parsing,raw
+plot,Plot identifier shared across aggregate fractions,design,NA,treatment_replicate,blank,Sample-name parsing,raw
+return_depth_cm,Return depth treatment,design,cm,0,blank,Not a treatment in this experiment; 0 denotes not applicable,not_applicable
+amendment_type,Organic amendment class,design,NA,none;rice_straw_biochar,blank,Companion paper and public dataset metadata,companion_metadata_source
+amendment_rate,Rice straw biochar application rate,design,t ha-1,0;22.5;45;90,blank,Paper abstract and companion paper,companion_metadata_source
+fertilizer_treatment,Fertilizer background,design,NA,CK;NPK,blank,Companion paper,companion_metadata_source
+treatment_id,Short treatment label,design,NA,CK;NPK;B22.5;B45;B90,blank,Derived from sample name,raw
+aggregate_fraction,Aggregate size fraction,design,mm,>2 mm;0.25-2 mm;0.053-0.25 mm;<0.053 mm,blank,Companion paper and sample-name suffix,raw
+aggregate_class,Aggregate class,design,NA,macroaggregate;microaggregate;silt_clay,blank,Derived from aggregate fraction,derived
+observed_otus,Observed OTU richness after rarefaction,response,count,>=0,blank,Hypergeometric rarefaction to domain-specific minimum library size,derived
+shannon,Shannon diversity index,response,nats,>=0,blank,Computed as -sum(p ln p) on rarefied counts,derived
+simpson,Simpson diversity index 1-D,response,unitless,0-1,blank,Computed as 1-sum(p^2) on rarefied counts,derived
+pielou,Pielou evenness,response,unitless,0-1,blank,Shannon/ln(observed OTUs),derived
+chao1,Chao1 bias-corrected richness estimator,response,count,>=0,blank,obs + f1(f1-1)/(2(f2+1)) on rarefied counts,derived
+phylum_relative_abundance,Phylum-level proportion of domain-filtered reads,response,proportion,0-1,blank,Sum phylum counts divided by domain-filtered sample total,derived
